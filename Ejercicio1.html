@@ -1,0 +1,35 @@
+<!-- Crea un array o arreglo unidimensional con un tamaño de 5, asignale los valores numéricos manualmente (los que tu quieras) y muestralos por pantalla. -->
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+</head>
+<body>
+    <div>
+        <h2>ARRAY</h2>
+        <p>Crea un array o arreglo unidimensional con un tamaño de 5, asignale los valores numéricos manualmente (los que tu quieras) y muestralos por pantalla.</p>
+        <p>El array es: <span id="respuesta"></span></p>
+    </div>
+
+    <div>
+        <button id="mostrar">Mostrar</button>
+    </div>
+    
+    <script>
+        const RESPUESTA = document.getElementById("respuesta")
+        const MOSTRAR = document.getElementById("mostrar")
+
+        let array = [5,3,2,1,10]
+
+        MOSTRAR.addEventListener("click", function(event){
+
+            RESPUESTA.textContent = array
+        })
+
+
+    </script>
+</body>
+</html>

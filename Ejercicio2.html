@@ -1,0 +1,50 @@
+<!-- Crea un array o arreglo unidimensional con un tamaño de 10, inserta los valores numéricos que desees de la manera que quieras y muestra por pantalla la media de valores del array -->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+</head>
+
+<body>
+    <div>
+        <h2>ARRAY MEDIA</h2>
+        <p>Crea un array o arreglo unidimensional con un tamaño de 10, inserta los valores numéricos que desees de la
+            manera que quieras y muestra por pantalla la media de valores del array </p>
+        <p>Los números del array son: <span id="array"></span></p>
+    </div>
+
+    <div>
+        <p>La media de los valores del array son: <span id="media"></span></p>
+    </div>
+
+    <div>
+        <button id="calcular">Calcular</button>
+    </div>
+
+    <script>
+        const ARRAY = document.getElementById("array")
+        const MEDIA = document.getElementById("media")
+        const CALCULAR = document.getElementById("calcular")
+
+        CALCULAR.addEventListener("click", function (event) {
+            let array_10 = []
+            let numero = 0
+            let media = 0
+            for (let i = 1; i <= 10; i++) {
+                numero = Math.floor(Math.random () * 20 +1)
+                array_10.push(numero)
+                media += numero / 10               
+            }
+
+            ARRAY.textContent = array_10
+            MEDIA.textContent = media
+        })
+
+    </script>
+
+</body>
+
+</html>
