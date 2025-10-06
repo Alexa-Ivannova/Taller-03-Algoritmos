@@ -1,0 +1,90 @@
+<!-- Crea un arreglo o array multidimensional que contenga 3 columnas y las filas que tu quieras, las dos primeras columnas tendrán números y en la 3 columna sera el resultado de sumar el número de la primera y segunda columna. Muestra el array o arreglo de la siguiente forma:
+◦ 3 + 5 = 8
+◦ 4 + 4 = 7 -->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h2>ARRAY MULTIDIMENSIONAL</h2>
+        <p>El array multidimensional es:
+            <br>
+            [1, 2]
+            <br>
+            [4, 5]
+            <br>
+            [7, 8]
+        </p>
+    </div>
+
+    <div>
+        <p id="resultado">Aca veras el resultado del ejercicio</p>
+    </div>
+    <div>
+        <button id="ejecutar">Ejecutar</button>
+    </div>
+
+
+    <script>
+        const RESULTADO = document.getElementById("resultado")
+        const EJECUTAR = document.getElementById("ejecutar")
+
+        let array = [
+            [1, 2,],
+            [4, 5,],
+            [7, 8,]
+        ]
+
+        let resultado = ""
+
+
+        EJECUTAR.addEventListener("click", function (event) {
+
+            for (let i = 0; i < array.length; i++) {
+                let array_interno = array[i]
+                let suma_array = 0
+
+                for (let j = 0; j < array_interno.length; j++) {
+
+                    let numero = array_interno[j]
+                    suma_array += numero
+
+                    if (j == 0) {
+                        resultado += `${numero} +`
+                        continue
+                    } else if (array_interno.length == 2 && j == (array_interno.length - 1)) {
+                        resultado += ` ${numero} `
+                        console.log("entre");
+
+                    }
+                    else if (j != (array_interno.length - 1)) {
+                        resultado += ` ${numero} +`
+                        console.log("entre2");
+
+                    }
+
+                    if (j == (array_interno.length - 1)) {
+
+                        resultado += ` = ${suma_array} <br>`
+                    } 
+                }
+                array[i].push(suma_array)
+
+
+
+            }
+            RESULTADO.innerHTML = resultado
+
+        })
+
+
+    </script>
+</body>
+
+</html>

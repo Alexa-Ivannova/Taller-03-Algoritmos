@@ -1,2 +1,81 @@
 <!-- Crea un array o arreglo unidimensional donde tu le indiques el tamaño por teclado y crear una función que rellene el array o arreglo con los múltiplos de un numero pedido por teclado. Por ejemplo, si defino un array de tamaño 5 y eligo un 3 en la función, el array contendrá 3, 6, 9, 12, 15. Muestralos por pantalla usando otra función distinta. -->
 
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+</head>
+
+<body>
+    <div>
+        <label for="tamaño_array">Indique el tamaño del array, este número debe ser entre 1 y 20</label>
+        <input type="number" name="tamaño_array" id="tamaño_array">
+    </div>
+
+    <div>
+        <label for="num_multiplo">Ingrese el número del multiplo</label>
+        <input type="number" id="num_multiplo">
+    </div>
+
+    <div>
+        <p>El tamaño del array es <span id="array">0</span> <br> Los multiplos de <span id="multiplo"> 0 </span> son:
+            <span id="array_con_multiplos"> 0</span></p>
+    </div>
+
+    <div>
+        <button id="calcular">Calcular</button>
+    </div>
+
+    <script>
+        const TAMAÑO_ARRAY = document.getElementById("tamaño_array")
+        const NUM_MULTIPLO = document.getElementById("num_multiplo")
+        const ARRAY = document.getElementById("array")
+        const MULTIPLO = document.getElementById("multiplo")
+        const ARRAY_CON_MULTIPLOS = document.getElementById("array_con_multiplos")
+
+        const CALCULAR = document.getElementById("calcular")
+
+
+        CALCULAR.addEventListener("click", array_multip )
+
+        function array_multip (event) {
+
+            let tamaño_arreglo = Number(TAMAÑO_ARRAY.value)
+            let numero_multiplo = Number(NUM_MULTIPLO.value)
+            let array_num = []
+
+            if (tamaño_arreglo <= 0 || tamaño_arreglo >= 21) {
+                alert("El tamaño del arreglo debe ser entre 1 y 20")
+                TAMAÑO_ARRAY.value = ""
+                return
+            }
+
+            if(numero_multiplo <= 0){
+                alert("El numero del multiplo no puede ser 0")
+                NUM_MULTIPLO.value = ""
+                return 
+            }
+
+            for (let i = 1; i <= tamaño_arreglo; i++) {
+                let multiplos = numero_multiplo * i
+
+                array_num.push(multiplos)
+            }
+            TAMAÑO_ARRAY.value = ""
+            NUM_MULTIPLO.value = ""
+
+            ARRAY.textContent = tamaño_arreglo
+            MULTIPLO.textContent = numero_multiplo
+            ARRAY_CON_MULTIPLOS.textContent = array_num
+
+
+            console.log(array_num);
+        }
+
+
+    </script>
+</body>
+
+</html>

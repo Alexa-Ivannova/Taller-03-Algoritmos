@@ -1,0 +1,55 @@
+<!-- Buscar un elemento dentro de un arreglo que nosotros le pedimos por teclado. Indicar las posición donde se encuentra. Si hay más de uno, indicar igualmente la posición. -->
+
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar valor</title>
+</head>
+
+<body>
+    <div>
+        <h2>Buscar index de un valor de un array</h2>
+        <p>Array [5, 3, 7, 12, 15, 23, 2, 8]</p>
+    </div>
+
+    <div>
+        <label for="num_buscar">Indique el número del array a buscar</label>
+        <input type="number" name="num_buscar" id="num_buscar">
+    </div>
+
+    <div>
+        <p>El número <span id="numero_selec">0</span> se encuentra en la posición <span id="index_num">0</span></p>
+    </div>
+
+    <div>
+        <button id="calcular">Calcular</button>
+    </div>
+
+    <script>
+        const NUM_BUSCAR = document.getElementById("num_buscar")
+        const NUMERO_SELEC = document.getElementById("numero_selec")
+        const INDEX_NUM = document.getElementById("index_num")
+        const CALCULAR = document.getElementById("calcular")
+
+        const ARRAY = [5, 3, 7, 12, 15, 23, 2, 8]
+
+        CALCULAR.addEventListener("click", function (event) {
+            let numero_a_buscar = Number(NUM_BUSCAR.value)
+            let index_num_array = ARRAY.indexOf(numero_a_buscar)
+
+            if (index_num_array == -1) {
+                alert("el numero no existe, indique un valor que este en el array")
+            } else {
+                NUM_BUSCAR.value=""
+                NUMERO_SELEC.textContent = numero_a_buscar 
+                INDEX_NUM.textContent = index_num_array +1
+            }
+        })
+    </script>
+
+</body>
+
+</html>

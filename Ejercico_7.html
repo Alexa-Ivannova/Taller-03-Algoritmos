@@ -1,0 +1,52 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de multiplicar</title>
+</head>
+
+<body>
+    <div>
+        <label for="numero">Ingrese el número de la tabla hasta la que quiere multiplicar</label>
+        <input type="number" name="numero" id="numero">
+    </div>
+
+    <div>
+        <button id="calcular">Calcular</button>
+    </div>
+
+    <div>
+        <p id="resultado">Resultado</p>
+    </div>
+
+    <script>
+        const NUMERO = document.getElementById("numero")
+        const RESULTADO = document.getElementById("resultado")
+        const CALCULAR = document.getElementById("calcular")
+
+        CALCULAR.addEventListener("click", function (event) {
+            let resultado_multip = ""
+            let valor_numero = Number(NUMERO.value)
+            console.log(valor_numero);
+
+            for (let i = 1; i <= valor_numero; i++) {
+                resultado_multip += ` <h2>TABLA DE MULTIPLICAR DEL NÚMERO ${i} </h2> <br>`
+
+                for (let j = 1; j <= 10; j++) {
+                    let multiplicar = i * j
+                    
+                    resultado_multip += ` ${i} x ${j} = ${multiplicar} <br>`
+                    console.log(resultado_multip);
+                }
+                
+            }
+            RESULTADO.innerHTML =  resultado_multip 
+
+        })
+
+    </script>
+
+</body>
+
+</html>

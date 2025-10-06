@@ -1,0 +1,61 @@
+<!-- Suponga un array con N números enteros generados aleatoriamente y mostrados en pantalla, N debe ser un número impar, mostrar en pantalla el valor que ocupa el centro del array. -->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h2>ARRAY ALEATORIO IMPAR</h2>
+        <p>El array es: <span id="array_random"></span></p>
+    </div>
+
+    <div>
+        <p>El valor que se encuentra en la mitad del array es <span id="valor_en_medio">0</span> </p>
+    </div>
+
+    <div>
+        <button id="calcular">Calcular</button>
+    </div>
+
+    <script>
+        const ARRAY_RANDOM = document.getElementById("array_random")
+        const VALOR_EN_MEDIO = document.getElementById("valor_en_medio")
+        const CALCULAR = document.getElementById("calcular")
+
+        CALCULAR.addEventListener("click", function (event) {
+            let array = []
+            let tamaño_array = Math.floor((Math.random() * 7) + 1)
+
+            // Validar que el tamaño del array sea impar 
+            if (tamaño_array == 1) {
+                tamaño_array = 3
+            } else if (tamaño_array % 2 != 0) {
+                tamaño_array = tamaño_array
+            } else {
+                tamaño_array = tamaño_array + 1
+            }
+
+            // Generar números al azar para el array
+            for (let i = 1; i <= tamaño_array; i++) {
+                let numero_array = Math.floor((Math.random() * 50) + 1)
+
+                array.push(numero_array)
+            }
+            
+            let mitad_array = ((array.length +1) / 2)-1
+
+            ARRAY_RANDOM.textContent = array
+            VALOR_EN_MEDIO.textContent = array[mitad_array]
+            array = []
+        })
+
+
+    </script>
+</body>
+
+</html>
